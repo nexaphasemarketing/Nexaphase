@@ -1,0 +1,27 @@
+
+import { MessageCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+const WhatsAppButton = () => {
+  const phoneNumber = '+27614262628';
+  const message = 'Hi Nexaphase, I am interested in your photography services!';
+  const whatsappUrl = `https://wa.me/${phoneNumber.replace('+', '')}?text=${encodeURIComponent(message)}`;
+
+  return (
+    <motion.a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      whileHover={{ scale: 1.1 }}
+      whileTap={{ scale: 0.9 }}
+      className="fixed bottom-8 right-8 z-[100] bg-green-500 text-white p-4 rounded-full shadow-2xl flex items-center justify-center group"
+    >
+      <div className="absolute right-full mr-4 bg-black/80 backdrop-blur-md px-4 py-2 rounded-lg border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+        <span className="text-sm font-medium tracking-wide">Chat on WhatsApp</span>
+      </div>
+      <MessageCircle className="w-6 h-6 fill-white" />
+    </motion.a>
+  );
+};
+
+export default WhatsAppButton;
